@@ -1,0 +1,50 @@
+{
+  "name": "drinks-house-desktop",
+  "version": "1.0.0",
+  "description": "Drinks House Burgers - app de escritorio Electron",
+  "main": "desktop/main.js",
+  "author": "Drinks House",
+  "private": true,
+  "scripts": {
+    "desktop:start": "electron .",
+    "desktop:dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^30.5.1",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.drinkshouse.desktop",
+    "productName": "Drinks House",
+    "files": [
+      "desktop/**/*",
+      "assets/**/*",
+      "config/**/*",
+      "includes/**/*",
+      "modules/**/*",
+      "index.php",
+      "README.md",
+      "sql/**/*",
+      "!node_modules/.cache/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "signAndEditExecutable": false,
+      "icon": "desktop/assets/icon.ico",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "desktop/assets/icon.ico",
+      "uninstallerIcon": "desktop/assets/icon.ico",
+      "installerHeaderIcon": "desktop/assets/icon.ico"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+directories:
+  output: dist
+  buildResources: build
+appId: com.drinkshouse.desktop
+productName: Drinks House
+files:
+  - filter:
+      - desktop/**/*
+      - assets/**/*
+      - config/**/*
+      - includes/**/*
+      - modules/**/*
+      - index.php
+      - README.md
+      - sql/**/*
+      - '!node_modules/.cache/**/*'
+win:
+  signAndEditExecutable: false
+  icon: desktop/assets/icon.ico
+  target:
+    - nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  installerIcon: desktop/assets/icon.ico
+  uninstallerIcon: desktop/assets/icon.ico
+  installerHeaderIcon: desktop/assets/icon.ico
+electronVersion: 30.5.1
